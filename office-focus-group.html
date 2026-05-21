@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Офіс — що ти думаєш?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #141210; --ink-soft: #52504c; --ink-muted: #9a9088;
+  --bg: #f5f2ed; --bg2: #ede9e2; --white: #fdfcfa;
+  --accent: #d64a1f; --accent-bg: #faeae3;
+  --green: #1a6b4a; --green-bg: #e0f0e8;
+  --amber: #a06010; --amber-bg: #fdf0d8;
+  --border: rgba(20,18,16,0.1);
+}
+body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; max-width: 720px; margin: 0 auto; padding: 0 0 80px; }
+.top-bar { background: var(--ink); color: var(--bg); padding: 14px 32px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; display: flex; justify-content: space-between; align-items: center; }
+.top-bar span { opacity: 0.45; }
+.hero { padding: 56px 32px 48px; border-bottom: 1px solid var(--border); }
+.hero-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; font-weight: 500; }
+.hero h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(26px, 5vw, 38px); font-weight: 700; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
+.hero p { font-size: 15px; color: var(--ink-soft); max-width: 520px; font-weight: 300; line-height: 1.8; }
+.context-block { margin: 32px 32px 0; padding: 24px 28px; background: var(--white); border: 1px solid var(--border); border-radius: 4px; }
+.context-block p { font-size: 14px; color: var(--ink-soft); font-weight: 300; line-height: 1.8; }
+.context-block strong { color: var(--ink); font-weight: 500; }
+.section { padding: 48px 32px 0; }
+.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+.section-num { font-family: 'Unbounded', sans-serif; font-size: 11px; color: var(--ink-muted); font-weight: 400; }
+.section h2 { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.section-desc { font-size: 13px; color: var(--ink-muted); margin-bottom: 24px; font-weight: 300; margin-top: 6px; }
+.format-cards { display: flex; flex-direction: column; gap: 2px; }
+.format-card { background: var(--white); border: 1px solid var(--border); padding: 20px 24px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+.format-card:first-child { border-radius: 4px 4px 0 0; }
+.format-card:last-child { border-radius: 0 0 4px 4px; }
+.format-card:only-child { border-radius: 4px; }
+.format-name { font-size: 15px; font-weight: 500; margin-bottom: 6px; line-height: 1.3; }
+.format-desc { font-size: 13px; color: var(--ink-soft); font-weight: 300; line-height: 1.65; }
+.format-detail { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.detail-chip { font-size: 11px; color: var(--ink-muted); background: var(--bg2); padding: 3px 10px; border-radius: 2px; font-weight: 400; }
+.format-badge { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; padding: 4px 10px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; }
+.badge-paid { background: var(--accent-bg); color: var(--accent); }
+.badge-free { background: var(--green-bg); color: var(--green); }
+.question-block { margin-top: 24px; background: var(--bg2); border-radius: 4px; padding: 24px 28px; }
+.q-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 14px; font-weight: 500; }
+.q-text { font-size: 15px; font-weight: 500; margin-bottom: 16px; line-height: 1.4; }
+.vote-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.vote-btn { background: var(--white); border: 1px solid var(--border); border-radius: 2px; padding: 8px 16px; font-size: 13px; font-family: 'Manrope', sans-serif; cursor: pointer; font-weight: 400; color: var(--ink); transition: all 0.15s; }
+.vote-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.vote-btn.selected { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.open-q { margin-top: 12px; }
+.open-q input, .open-q textarea { width: 100%; background: var(--white); border: 1px solid var(--border); border-radius: 2px; padding: 10px 16px; font-size: 13px; font-family: 'Manrope', sans-serif; font-weight: 300; color: var(--ink); outline: none; transition: border-color 0.15s; }
+.open-q input { height: 40px; }
+.open-q textarea { resize: vertical; min-height: 80px; }
+.open-q input:focus, .open-q textarea:focus { border-color: rgba(20,18,16,0.4); }
+.open-q input::placeholder, .open-q textarea::placeholder { color: var(--ink-muted); }
+.multi-q { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.multi-q .q-text { font-size: 14px; margin-bottom: 12px; }
+.divider { margin: 48px 32px 0; border: none; border-top: 1px solid var(--border); }
+.submit-section { padding: 40px 32px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.submit-section p { font-size: 13px; color: var(--ink-muted); font-weight: 300; line-height: 1.7; max-width: 440px; }
+.submit-btn { background: var(--ink); color: var(--bg); border: none; border-radius: 2px; padding: 14px 32px; font-size: 14px; font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; transition: opacity 0.15s; }
+.submit-btn:hover { opacity: 0.8; }
+.submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.thank-you { display: none; padding: 56px 32px; }
+.thank-you h2 { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+.thank-you p { font-size: 14px; color: var(--ink-soft); font-weight: 300; line-height: 1.7; }
+.error-msg { font-size: 13px; color: var(--accent); font-weight: 400; display: none; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span>Фокус-група · Офіс</span>
+  <span>~5 хв</span>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Нам важлива твоя думка</div>
+  <h1>Що робити<br>з офісом?</h1>
+  <p>Ми плануємо зробити офіс живим місцем для спільноти. Нижче — ідеї форматів. Скажи чесно, що тобі цікаво, а що ні.</p>
+</div>
+
+<div class="context-block">
+  <p>Усі формати — <strong>з реєстрацією заздалегідь</strong>, кількість місць обмежена <strong>до 10 осіб</strong> — такий розмір офісу, і це до речі добре: живе спілкування, а не лекція в потоці.</p>
+</div>
+
+<!-- BLOCK 1 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Коворкінг</h2>
+  </div>
+  <p class="section-desc">Прийти попрацювати у нормальному просторі серед своїх</p>
+  <div class="format-cards">
+    <div class="format-card">
+      <div>
+        <div class="format-name">Відкритий коворкінг-день</div>
+        <div class="format-desc">Для студентів актуального потоку — безкоштовно. Раз на тиждень офіс відкрито: приходиш, працюєш, спілкуєшся. До 4 годин у зазначений час.</div>
+        <div class="format-detail">
+          <span class="detail-chip">щотижня</span>
+          <span class="detail-chip">до 4 годин</span>
+          <span class="detail-chip">реєстрація заздалегідь</span>
+        </div>
+      </div>
+      <span class="format-badge badge-free">Безкоштовно</span>
+    </div>
+    <div class="format-card">
+      <div>
+        <div class="format-name">Коворкінг для випускників</div>
+        <div class="format-desc">Той самий формат, але для тих, хто вже закінчив навчання — платний слот до 4 годин.</div>
+        <div class="format-detail">
+          <span class="detail-chip">для випускників</span>
+          <span class="detail-chip">до 4 годин</span>
+          <span class="detail-chip">реєстрація заздалегідь</span>
+        </div>
+      </div>
+      <span class="format-badge badge-paid">Платно</span>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Питання 1 з 6</div>
+    <div class="q-text">Якби коворкінг-день був щотижня, ти б приходив(-ла)?</div>
+    <div class="vote-options" id="q1">
+      <button type="button" class="vote-btn" onclick="sel(this,'q1')">Так, точно</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q1')">Мабуть так</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q1')">Навряд чи</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q1')">Ні</button>
+    </div>
+    <div class="multi-q">
+      <div class="q-text">Скільки б ти заплатив(-ла) за 4 години коворкінгу?</div>
+      <div class="open-q">
+        <input type="text" id="q1b" placeholder="Наприклад: 150 грн">
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BLOCK 2 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Лекції та воркшопи від запрошених спікерів</h2>
+  </div>
+  <p class="section-desc">Одноразові платні події — лекція або практичний воркшоп від конкретного фахівця</p>
+  <div class="format-cards">
+    <div class="format-card">
+      <div>
+        <div class="format-name">Точкова лекція від експерта</div>
+        <div class="format-desc">Запрошений спеціаліст — одна тема, одна зустріч. Платна подія з реєстрацією заздалегідь.</div>
+        <div class="format-detail">
+          <span class="detail-chip">одноразово</span>
+          <span class="detail-chip">до 10 осіб</span>
+        </div>
+      </div>
+      <span class="format-badge badge-paid">Платно</span>
+    </div>
+    <div class="format-card">
+      <div>
+        <div class="format-name">Практичний воркшоп від спікера</div>
+        <div class="format-desc">Одноразова подія з практикою — наприклад, воркшоп із пакуванням: проєктуєш, друкуєш і складаєш прямо в офісі, йдеш із готовим результатом.</div>
+        <div class="format-detail">
+          <span class="detail-chip">одноразово</span>
+          <span class="detail-chip">до 10 осіб</span>
+          <span class="detail-chip">готовий результат</span>
+        </div>
+      </div>
+      <span class="format-badge badge-paid">Платно</span>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Питання 2 з 6</div>
+    <div class="q-text">Що тобі цікавіше? (можна кілька)</div>
+    <div class="vote-options" id="q2">
+      <button type="button" class="vote-btn" onclick="selMulti(this)">Лекція від експерта</button>
+      <button type="button" class="vote-btn" onclick="selMulti(this)">Практичний воркшоп</button>
+      <button type="button" class="vote-btn" onclick="selMulti(this)">Обидва однаково</button>
+      <button type="button" class="vote-btn" onclick="selMulti(this)">Жодне</button>
+    </div>
+    <div class="multi-q">
+      <div class="q-text">Скільки реально заплатити за одну таку подію?</div>
+      <div class="vote-options" id="q2b">
+        <button type="button" class="vote-btn" onclick="sel(this,'q2b')">від 400 грн</button>
+        <button type="button" class="vote-btn" onclick="sel(this,'q2b')">400–700 грн</button>
+        <button type="button" class="vote-btn" onclick="sel(this,'q2b')">800–1100 грн</button>
+        <button type="button" class="vote-btn" onclick="sel(this,'q2b')">1100–1500 грн</button>
+        <button type="button" class="vote-btn" onclick="sel(this,'q2b')">2000+ грн</button>
+      </div>
+      <div class="open-q" style="margin-top:10px;">
+        <input type="text" id="q2b_own" placeholder="Своя відповідь...">
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BLOCK 3 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Місячний дизайн-клуб</h2>
+  </div>
+  <p class="section-desc">Регулярний формат для тих, хто хоче рости системно</p>
+  <div class="format-cards">
+    <div class="format-card" style="grid-template-columns: 1fr;">
+      <div>
+        <div class="format-name">Клуб з куратором — 4 зустрічі на місяць</div>
+        <div class="format-desc">Група до 8 людей, куратор/спікер веде щотижневі зустрічі в офісі — 2 години лекції + воркшоп на конкретну тему. Різні теми залежно від рівня і потоку. Час зустрічей — орієнтовно 17:00. Формат живий і офлайновий — все спілкування відбувається тут, на зустрічах.</div>
+        <div class="format-detail">
+          <span class="detail-chip">4 зустрічі на місяць</span>
+          <span class="detail-chip">до 8 осіб</span>
+          <span class="detail-chip">2 год кожна</span>
+          <span class="detail-chip">лекція + воркшоп</span>
+          <span class="detail-chip">~17:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Питання 3 з 6</div>
+    <div class="q-text">Чи цікавий тобі такий місячний клуб?</div>
+    <div class="vote-options" id="q3">
+      <button type="button" class="vote-btn" onclick="sel(this,'q3')">Так, записався б одразу</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q3')">Цікаво, залежить від теми</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q3')">Навряд чи</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q3')">Ні</button>
+    </div>
+    <div class="multi-q">
+      <div class="q-text">Яку вартість за місяць (4 зустрічі) вважаєш адекватною?</div>
+      <div class="vote-options" id="q3b">
+        <button type="button" class="vote-btn" onclick="sel(this,'q3b')">2000 грн</button>
+        <button type="button" class="vote-btn" onclick="sel(this,'q3b')">3000 грн</button>
+        <button type="button" class="vote-btn" onclick="sel(this,'q3b')">4000 грн</button>
+      </div>
+      <div class="open-q" style="margin-top:10px;">
+        <input type="text" id="q3b_own" placeholder="Своя відповідь...">
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BLOCK 4 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Оренда офісу під зйомку</h2>
+  </div>
+  <p class="section-desc">Простір зі світлом для рілсів, контенту, особистих проєктів</p>
+  <div class="format-cards">
+    <div class="format-card">
+      <div>
+        <div class="format-name">Оренда простору</div>
+        <div class="format-desc">Офіс як локація для відеозйомки рілсів або фото — є світло, простір, дизайнерський інтер'єр. Бронюєш слот заздалегідь.</div>
+        <div class="format-detail">
+          <span class="detail-chip">погодинна оренда</span>
+          <span class="detail-chip">реєстрація заздалегідь</span>
+        </div>
+      </div>
+      <span class="format-badge badge-paid">Платно</span>
+    </div>
+    <div class="format-card">
+      <div>
+        <div class="format-name">Оренда з камерою та петлічкою</div>
+        <div class="format-desc">Те саме, але додатково можна взяти камеру і петлічний мікрофон — не треба везти своє обладнання.</div>
+        <div class="format-detail">
+          <span class="detail-chip">камера + петлічка</span>
+          <span class="detail-chip">вища вартість</span>
+        </div>
+      </div>
+      <span class="format-badge badge-paid">Платно</span>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Питання 4 з 6</div>
+    <div class="q-text">Чи міг(-ла) б ти орендувати офіс під зйомку?</div>
+    <div class="vote-options" id="q4">
+      <button type="button" class="vote-btn" onclick="sel(this,'q4')">Так, це реально потрібно</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q4')">Можливо, якщо ціна нормальна</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q4')">Навряд чи</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q4')">Ні</button>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BLOCK 5 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Твій голос</h2>
+  </div>
+  <p class="section-desc">Найважливіше питання</p>
+  <div class="question-block">
+    <div class="q-label">Питання 5 з 6</div>
+    <div class="q-text">Чого тобі не вистачає — чого немає серед ідей вище, але ти б точно хотів(-ла) в офісі?</div>
+    <div class="open-q">
+      <textarea id="q5" placeholder="Пиши чесно — будь-яка ідея підходить..."></textarea>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BLOCK 6 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Про тебе</h2>
+  </div>
+  <p class="section-desc">Щоб краще розуміти контекст</p>
+  <div class="question-block">
+    <div class="q-label">Питання 6 з 6</div>
+    <div class="q-text">Ти зараз студент чи випускник?</div>
+    <div class="vote-options" id="q6">
+      <button type="button" class="vote-btn" onclick="sel(this,'q6')">Студент актуального потоку</button>
+      <button type="button" class="vote-btn" onclick="sel(this,'q6')">Випускник</button>
+    </div>
+  </div>
+</div>
+
+<div class="submit-section" id="submit-section">
+  <p>Відповіді анонімні. Результати допоможуть нам запустити те, що справді потрібне.</p>
+  <p class="error-msg" id="error-msg">Щось пішло не так. Спробуй ще раз.</p>
+  <button class="submit-btn" id="submit-btn" onclick="submitForm()">Надіслати відповіді →</button>
+</div>
+
+<div class="thank-you" id="thank-you">
+  <h2>Дякуємо 🙏</h2>
+  <p>Твої відповіді вже у нас. Слідкуй за новинами — перші формати запускаємо скоро.</p>
+</div>
+
+<script>
+const ans = { q1:null, q1b:'', q2:[], q2b:null, q2b_own:'', q3:null, q3b:null, q3b_own:'', q4:null, q5:'', q6:null };
+
+function sel(btn, qid) {
+  document.querySelectorAll('#'+qid+' .vote-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  ans[qid] = btn.textContent;
+}
+
+function selMulti(btn) {
+  btn.classList.toggle('selected');
+  ans.q2 = Array.from(document.querySelectorAll('#q2 .vote-btn.selected')).map(b => b.textContent);
+}
+
+async function submitForm() {
+  ans.q1b     = document.getElementById('q1b').value;
+  ans.q2b_own = document.getElementById('q2b_own').value;
+  ans.q3b_own = document.getElementById('q3b_own').value;
+  ans.q5      = document.getElementById('q5').value;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Надсилаємо...';
+
+  const payload = {
+    'Коворкінг — відвідував би':       ans.q1  || '—',
+    'Коворкінг — ціна за 4 год':        ans.q1b || '—',
+    'Лекції/воркшопи — що цікаво':     ans.q2.join(', ') || '—',
+    'Лекції/воркшопи — ціна':          ans.q2b_own || ans.q2b || '—',
+    'Дизайн-клуб — інтерес':           ans.q3  || '—',
+    'Дизайн-клуб — вартість/місяць':   ans.q3b_own || ans.q3b || '—',
+    'Оренда під зйомку':               ans.q4  || '—',
+    'Власні ідеї':                     ans.q5  || '—',
+    'Хто відповідає':                  ans.q6  || '—',
+  };
+
+  try {
+    const res = await fetch('https://formspree.io/f/mojbdlpy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      document.getElementById('submit-section').style.display = 'none';
+      const ty = document.getElementById('thank-you');
+      ty.style.display = 'block';
+      window.scrollTo({ top: ty.offsetTop - 40, behavior: 'smooth' });
+    } else {
+      throw new Error('bad response');
+    }
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = 'Надіслати відповіді →';
+    document.getElementById('error-msg').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
